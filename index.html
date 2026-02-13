@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#1a2a6c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>نظام نتائج الطلبة - معهد القمة</title>
+
+    <!-- روابط الملفات الخارجية -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- الشعار (مخفي للخلفية) -->
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><circle cx='50' cy='50' r='45' fill='%23ff7e5f' opacity='0.3'/></svg>"
+            alt="" style="display: none;">
+
+        <!-- العناوين الرئيسية -->
+        <div class="header">
+            <h1>معهد القمة للعلوم الإدارية والطبية الجميل</h1>
+            <h2>نظام عرض نتائج الطلبة - فصل ربيع 2026</h2>
+        </div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <div id="login-form" class="form-container">
+            <div class="input-group">
+                <label for="studentId">📋 رقم القيد</label>
+                <input id="studentId" type="number" placeholder="أدخل رقم القيد" inputmode="numeric">
+            </div>
+            <div class="input-group">
+                <label for="password">🔐 رمز الدخول</label>
+                <input id="password" type="password" placeholder="أدخل الرمز">
+            </div>
+            <button id="submitBtn" class="btn-primary">📊 عرض النتائج</button>
+        </div>
+
+        <!-- قسم النتائج (مخفي في البداية) -->
+        <div id="results-container" class="results-container hidden">
+            <!-- معلومات الطالب -->
+            <div class="student-card">
+                <h3>📜 النتائج الدراسية</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">👤 اسم الطالب</span>
+                        <span class="value" id="student-name">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">🆔 رقم القيد</span>
+                        <span class="value" id="student-id-display">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">🏛️ القسم</span>
+                        <span class="value" id="student-department">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">📚 المستوى</span>
+                        <span class="value" id="student-level">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول الدرجات -->
+            <div class="grades-card">
+                <div class="grades-table-wrapper">
+                    <table class="grades-table">
+                        <thead>
+                            <tr>
+                                <th>المادة</th>
+                                <th>الدرجة</th>
+                                <th>التقدير</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="grades-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ملخص النتائج -->
+            <div class="summary-card">
+                <div class="summary-item">
+                    <span class="label">📊 المعدل التراكمي</span>
+                    <span class="value highlight" id="gpa">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">📈 النسبة المئوية</span>
+                    <span class="value highlight" id="percentage">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">✅ الحالة العامة</span>
+                    <span class="value" id="overall-status">-</span>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم -->
+            <div class="action-buttons">
+                <button id="print-btn" class="btn-success">🖨️ طباعة النتائج</button>
+                <button id="back-btn" class="btn-secondary">🔙 العودة</button>
+            </div>
+        </div>
+
+        <!-- تذييل الصفحة -->
+        <footer>
+            <p>جميع الحقوق محفوظة © معهد القمة 2026</p>
+            <p class="version">الإصدار 2.0 - أداء محسن للهواتف</p>
+        </footer>
+    </div>
+
+    <!-- ملف JavaScript -->
+    <script src="main.js"></script>
+</body>
+
+</html>

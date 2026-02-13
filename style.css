@@ -1,0 +1,599 @@
+/* ========================================
+   نظام نتائج الطلبة - ملف التنسيقات الرئيسي
+   نسخة محسنة للأداء العالي v2.0
+   ======================================== */
+
+/* ---------- المتغيرات العامة ---------- */
+:root {
+    --primary-gradient: linear-gradient(145deg, #1a2a6c, #4a1e6d, #b21f1f);
+    --accent-gradient: linear-gradient(135deg, #ff7e5f, #feb47b);
+    --success-gradient: linear-gradient(135deg, #4CAF50, #2E7D32);
+    --secondary-gradient: linear-gradient(135deg, #757575, #424242);
+    --border-radius-lg: 20px;
+    --border-radius-md: 15px;
+    --border-radius-sm: 12px;
+    --box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    --transition-fast: 0.1s ease;
+}
+
+/* ---------- إعادة تعيين وإعدادات أساسية ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    font-family: 'Tajawal', 'Segoe UI', sans-serif;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    position: relative;
+    overflow-x: hidden;
+    background: var(--primary-gradient);
+    color: #fff;
+    text-align: center;
+}
+
+/* ---------- خلفية شفافة خفيفة ---------- */
+body::before {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="50" font-size="20" text-anchor="middle" fill="white" font-family="Tajawal">🏛️</text></svg>');
+    background-size: 150px auto;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.05;
+    z-index: -1;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* ---------- الحاوية الرئيسية ---------- */
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 500px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--box-shadow);
+    margin: 10px auto;
+    max-height: 98vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- شريط التمرير المخصص ---------- */
+.container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.container::-webkit-scrollbar-thumb {
+    background: rgba(255, 126, 95, 0.5);
+    border-radius: 10px;
+}
+
+/* ---------- الهيدر والعناوين ---------- */
+.header {
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    padding: 15px 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    line-height: 1.4;
+    word-break: break-word;
+    font-weight: 900;
+}
+
+h2 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: #feb47b;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px 10px;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h3 {
+    font-size: 1.1rem;
+    color: #feb47b;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* ---------- نماذج الإدخال ---------- */
+.form-container {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: var(--border-radius-md);
+    padding: 22px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 15px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: #fff;
+    font-weight: 600;
+    padding-right: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 18px;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: right;
+    direction: rtl;
+    -webkit-appearance: none;
+    transition: all var(--transition-fast);
+}
+
+.input-group input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #ff7e5f;
+    box-shadow: 0 0 0 3px rgba(255, 126, 95, 0.2);
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+/* ---------- الأزرار ---------- */
+button {
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    margin-top: 5px;
+    position: relative;
+    overflow: hidden;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: var(--accent-gradient);
+    box-shadow: 0 8px 20px rgba(255, 126, 95, 0.3);
+}
+
+.btn-success {
+    background: var(--success-gradient);
+}
+
+.btn-secondary {
+    background: var(--secondary-gradient);
+}
+
+/* ---------- نتائج الطالب ---------- */
+.results-container {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: var(--border-radius-md);
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    will-change: transform, opacity;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ---------- بطاقة معلومات الطالب ---------- */
+.student-card {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--border-radius-md);
+    padding: 18px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item .label {
+    color: #ddd;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.info-item .value {
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+/* ---------- جدول الدرجات ---------- */
+.grades-card {
+    margin: 18px 0;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: var(--border-radius-md);
+    padding: 12px;
+}
+
+.grades-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--border-radius-sm);
+}
+
+.grades-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+.grades-table th {
+    background: rgba(255, 126, 95, 0.25);
+    padding: 14px 8px;
+    text-align: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.grades-table td {
+    padding: 12px 6px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 0.85rem;
+}
+
+.grades-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* ---------- بطاقة الملخص ---------- */
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--border-radius-md);
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.summary-item {
+    text-align: center;
+    padding: 5px;
+}
+
+.summary-item .label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    color: #ccc;
+}
+
+.summary-item .value {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #fff;
+}
+
+.summary-item .highlight {
+    color: #feb47b;
+}
+
+/* ---------- أزرار التحكم ---------- */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* ---------- تذييل الصفحة ---------- */
+footer {
+    margin-top: 25px;
+    padding: 15px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: var(--border-radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.version {
+    font-size: 0.7rem;
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- رسائل التنبيه ---------- */
+.alert-fast {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    left: 15px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    z-index: 999999;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.2s ease;
+    max-width: 350px;
+    margin: 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---------- حالات التقديرات ---------- */
+.grade-excellent {
+    color: #4CAF50 !important;
+    font-weight: 700;
+}
+
+.grade-very-good {
+    color: #8BC34A !important;
+    font-weight: 700;
+}
+
+.grade-good {
+    color: #FFC107 !important;
+    font-weight: 700;
+}
+
+.grade-acceptable {
+    color: #FF9800 !important;
+    font-weight: 700;
+}
+
+.grade-fail {
+    color: #F44336 !important;
+    font-weight: 700;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.status-success {
+    background: rgba(76, 175, 80, 0.15);
+    color: #4CAF50;
+}
+
+.status-fail {
+    background: rgba(244, 67, 54, 0.15);
+    color: #F44336;
+}
+
+/* ---------- الرسوم المتحركة ---------- */
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeInRow {
+    from {
+        opacity: 0.7;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------- تحسينات الهواتف (أقل من 768px) ---------- */
+@media (max-width: 768px) {
+    .container {
+        max-width: 98%;
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+        padding: 12px 8px;
+    }
+
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .info-item .label,
+    .info-item .value {
+        text-align: right;
+        width: 100%;
+    }
+
+    .grades-table td {
+        padding: 10px 4px;
+        font-size: 12px;
+    }
+
+    .summary-item .value {
+        font-size: 1.4rem;
+    }
+
+    body::before {
+        animation: none;
+        opacity: 0.03;
+    }
+}
+
+/* ---------- تحسينات الشاشات المتوسطة (769px - 1024px) ---------- */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        max-width: 700px;
+    }
+
+    .summary-card {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .action-buttons {
+        flex-direction: row;
+    }
+
+    .action-buttons button {
+        width: 48%;
+    }
+}
+
+/* ---------- تحسينات الشاشات الكبيرة (أكثر من 1024px) ---------- */
+@media (min-width: 1025px) {
+    .container {
+        max-width: 800px;
+    }
+
+    .summary-card {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    .action-buttons {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .action-buttons button {
+        width: auto;
+        min-width: 180px;
+    }
+
+    .grades-table {
+        min-width: 100%;
+    }
+}
+
+/* ---------- دعم الوضع الليلي ---------- */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-gradient: linear-gradient(145deg, #0a1a3a, #2a0e3a, #6a0f0f);
+    }
+}
+
+/* ---------- تحسينات الطباعة ---------- */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .container {
+        box-shadow: none;
+        background: white;
+    }
+
+    button,
+    footer,
+    .form-container {
+        display: none;
+    }
+
+    .results-container {
+        display: block !important;
+        background: white;
+        color: black;
+    }
+}
